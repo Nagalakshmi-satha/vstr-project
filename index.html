@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VSAT-2024 Testing Forms with Error Validation</title>
+
+<style>
+    body {
+        background: #f0f0f0;
+        font-family: Arial;
+        margin: 0;
+        padding: 20px;
+    }
+    .container {
+        width: 90%;
+        margin: auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.25);
+    }
+    h1, h2 {
+        text-align: center;
+    }
+    form {
+        margin-top: 25px;
+        background: #fafafa;
+        padding: 20px;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+    }
+    label {
+        font-weight: bold;
+        display: block;
+        margin-top: 10px;
+    }
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border-radius: 6px;
+        border: 1px solid #aaa;
+        font-size: 16px;
+    }
+    .error {
+        color: red;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+    button {
+        padding: 10px 20px;
+        background: black;
+        color: white;
+        border-radius: 6px;
+        border: 0;
+        margin-top: 15px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #333;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>VSAT-2024 Manual Testing – Forms with Validation</h1>
+
+<!-- ==============================
+     REGISTRATION FORM
+==================================-->
+<h2>Registration Form</h2>
+
+<form id="regForm">
+
+    <label>Full Name</label>
+    <input type="text" id="regName">
+    <p class="error" id="regNameErr"></p>
+
+    <label>Email</label>
+    <input type="text" id="regEmail">
+    <p class="error" id="regEmailErr"></p>
+
+    <label>Phone Number</label>
+    <input type="text" id="regPhone">
+    <p class="error" id="regPhoneErr"></p>
+
+    <button type="button" onclick="validateRegistration()">Register</button>
+    <p id="regSuccess" style="color:green"></p>
+</form>
+
+
+<!-- ==============================
+     EDIT DETAILS FORM
+==================================-->
+<h2>Edit Details</h2>
+
+<form id="editForm">
+
+    <label>Update Name</label>
+    <input type="text" id="editName">
+    <p class="error" id="editNameErr"></p>
+
+    <label>Update Phone</label>
+    <input type="text" id="editPhone">
+    <p class="error" id="editPhoneErr"></p>
+
+    <button type="button" onclick="validateEdit()">Save Changes</button>
+    <p id="editSuccess" style="color:green"></p>
+</form>
+
+
+<!-- ==============================
+     BILL PAYMENT FORM
+==================================-->
+<h2>Bill Payment</h2>
+
+<form id="billForm">
+
+    <label>Bill Amount</label>
+    <input type="number" id="billAmount">
+    <p class="error" id="billAmountErr"></p>
+
+    <label>Card Number (16 digits)</label>
+    <input type="text" id="cardNumber">
+    <p class="error" id="cardNumberErr"></p>
+
+    <button type="button" onclick="validateBill()">Pay Now</button>
+    <p id="billSuccess" style="color:green"></p>
+</form>
+
+</div>
+
+<script>
+
+/* ===========================================
+   VALIDATION FOR REGISTRATION FORM
+=========================================== */
+function validateRegistration() {
+    let name = document.getElementById("regName").value.trim();
+    let email = document.getElementById("regEmail").value.trim();
+    let phone = document.getElementById("regPhone").value.trim();
+
+    let valid = true;
+
+    document.getElementById("regNameErr").innerHTML = "";
+    document.getElementById("regEmailErr").innerHTML = "";
+    document.getElementById("regPhoneErr").innerHTML = "";
+    document.getElementById("regSuccess").innerHTML = "";
+
+    // Name validation
+    if (name === "") {
+        document.getElementById("regNameErr").innerHTML = "Name cannot be empty.";
+        valid = false;
+    } else if (name.length < 3) {
+        document.getElementById("regNameErr").innerHTML = "Name should be at least 3 characters.";
+        valid = false;
+    }
+
+    // Email validation
+    if (email === "") {
+        document.getElementById("regEmailErr").innerHTML = "Email is required.";
+        valid = false;
+    } else if (!email.includes("@") || !email.includes(".")) {
+        document.getElementById("regEmailErr").innerHTML = "Enter a valid email format.";
+        valid = false;
+    }
+
+    // Phone validation
+    if (phone === "") {
+        document.getElementById("regPhoneErr").innerHTML = "Phone number is required.";
+        valid = false;
+    } else if (isNaN(phone)) {
+        document.getElementById("regPhoneErr").innerHTML = "Phone must contain digits only.";
+        valid = false;
+    } else if (phone.length !== 10) {
+        document.getElementById("regPhoneErr").innerHTML = "Phone must be 10 digits.";
+        valid = false;
+    }
+
+    if (valid) {
+        document.getElementById("regSuccess").innerHTML = "Registration Successful!";
+    }
+}
+
+
+/* ===========================================
+   VALIDATION FOR EDIT DETAILS FORM
+=========================================== */
+function validateEdit() {
+    let name = document.getElementById("editName").value.trim();
+    let phone = document.getElementById("editPhone").value.trim();
+
+    let valid = true;
+
+    document.getElementById("editNameErr").innerHTML = "";
+    document.getElementById("editPhoneErr").innerHTML = "";
+    document.getElementById("editSuccess").innerHTML = "";
+
+    if (name === "") {
+        document.getElementById("editNameErr").innerHTML = "Name cannot be blank.";
+        valid = false;
+    }
+
+    if (isNaN(phone) || phone.length !== 10) {
+        document.getElementById("editPhoneErr").innerHTML = "Enter 10-digit valid phone number.";
+        valid = false;
+    }
+
+    if (valid) {
+        document.getElementById("editSuccess").innerHTML = "Details Updated Successfully!";
+    }
+}
+
+
+/* ===========================================
+   VALIDATION FOR BILL PAYMENT FORM
+=========================================== */
+function validateBill() {
+
+    let amount = document.getElementById("billAmount").value.trim();
+    let card = document.getElementById("cardNumber").value.trim();
+
+    let valid = true;
+
+    document.getElementById("billAmountErr").innerHTML = "";
+    document.getElementById("cardNumberErr").innerHTML = "";
+    document.getElementById("billSuccess").innerHTML = "";
+
+    // Bill Amount
+    if (amount === "") {
+        document.getElementById("billAmountErr").innerHTML = "Bill amount cannot be empty.";
+        valid = false;
+    } else if (amount <= 0) {
+        document.getElementById("billAmountErr").innerHTML = "Amount must be greater than 0.";
+        valid = false;
+    }
+
+    // Card Number
+    if (card === "") {
+        document.getElementById("cardNumberErr").innerHTML = "Card number required.";
+        valid = false;
+    } 
+    else if (isNaN(card)) {
+        document.getElementById("cardNumberErr").innerHTML = "Card number must contain digits only.";
+        valid = false;
+    }
+    else if (card.length !== 16) {
+        document.getElementById("cardNumberErr").innerHTML = "Card number must be exactly 16 digits.";
+        valid = false;
+    }
+
+    if (valid) {
+        document.getElementById("billSuccess").innerHTML = "Payment Successful!";
+    }
+}
+
+</script>
+
+</body>
+</html>
